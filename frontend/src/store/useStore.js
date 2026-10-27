@@ -357,7 +357,9 @@ export function freshState() {
   // (components/LayoutPick.jsx). DEF has no mark: a profile from before never gets asked.
   s.layoutAsk = true
   // The brand's green (1.4.5). DEF stays on the old green, so only a copy made here gets this.
-  s.accent = NEW_ACCENT
+  // StuFit: orange instead of the brand green (the one place a new profile gets its accent).
+  s.accent = 'custom'
+  s.accentCustom = '#ea580c'
   return s
 }
 
