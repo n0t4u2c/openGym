@@ -1330,8 +1330,8 @@ export default function Settings({ page = null, find = null, via = null, entryKe
               accessory="chevron"
               onClick={() => (updateInfo?.hasUpdate ? onUpdateRowClick() : checkNow())} />
           : <Row icon="download" iconTint="var(--green)" title={t('Get the Android app')}
-              subtitle={t('Download the APK from opengym.ch')} accessory="chevron"
-              onClick={() => window.open('https://opengym.ch/#download', '_blank', 'noopener')} />}
+              accessory="chevron"
+              onClick={() => window.open(RELEASES_PAGE, '_blank', 'noopener')} />}
       </Section>
       {/* The notes the app showed once after this update (components/WhatsNew.jsx), to read again. */}
       <Section>
