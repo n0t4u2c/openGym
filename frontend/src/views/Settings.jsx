@@ -1331,7 +1331,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
               onClick={() => (updateInfo?.hasUpdate ? onUpdateRowClick() : checkNow())} />
           : <Row icon="download" iconTint="var(--green)" title={t('Get the Android app')}
               accessory="chevron"
-              onClick={() => window.open(RELEASES_PAGE, '_blank', 'noopener')} />}
+              onClick={() => window.open(RELEASES_PAGE + '/download/StuFit.apk', '_blank', 'noopener')} />}
       </Section>
       {/* The notes the app showed once after this update (components/WhatsNew.jsx), to read again. */}
       <Section>
