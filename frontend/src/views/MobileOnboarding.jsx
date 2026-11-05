@@ -6,7 +6,6 @@ import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { openLostAccess } from '../components/LostAccess.jsx'
 import { t } from '../lib/i18n.js'
-import BrandLogo from '../components/BrandLogo.jsx'
 import LanguageChip from '../components/LanguageChip.jsx'
 import { Button } from '../components/ui.jsx'
 import { askAddDeviceData } from '../sheets.jsx'
@@ -35,6 +34,7 @@ export function useServerProvider(url, { wait = 600, probe } = {}) {
   }, [url])
   return provider
 }
+import StuFitLogo from '../components/StuFitLogo.jsx'
 
 // A plain http:// server works (#428), but whatever the app sends, the pairing code and then its
 // token, crosses the network readable. Said once under the field, not in the way: on a home
@@ -183,8 +183,7 @@ export default function MobileOnboarding() {
   const head = <>
     {/* #1037: the language before anything else, in the corner where it stays out of the way. */}
     <LanguageChip />
-    {/* The official lockup (assets/logo), not an icon from the app's set. */}
-    <h1 style={{ margin: '0 0 10px', display: 'flex', justifyContent: 'center' }}><BrandLogo size={36} /></h1>
+    <div style={{ display: 'flex', justifyContent: 'center', margin: '28px 0 14px' }}><StuFitLogo variant="stacked" height={170} /></div>
   </>
   const wrap = { display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: '78vh', textAlign: 'center' }
   return (
