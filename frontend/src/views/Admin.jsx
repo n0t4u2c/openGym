@@ -104,6 +104,10 @@ function UserDetail({ id, viewerOwner, onChanged, close }) {
   const setRole = admin => api('/api/admin/user/role', { method: 'POST', body: JSON.stringify({ id: u.id, admin }) })
     .then(() => { toast(admin ? adminT("{0} is an admin now", u.name) : adminT("{0} is no longer an admin", u.name)); onChanged(); close() })
     .catch(e => toast(e.message))
+  // StuFit Kids: the child's account gets the kids view (views/kids), with the parent PIN in front.
+  const setKid = kid => api('/api/admin/user/kid', { method: 'POST', body: JSON.stringify({ id: u.id, kid }) })
+    .then(() => { toast(kid ? adminT('{0} has the kids view now', u.name) : adminT('{0} has the full app again', u.name)); onChanged(); close() })
+    .catch(e => toast(e.message))
   const makeOwner = () => confirmSheet({
     title: adminT("Make {0} the owner?", u.name),
     message: adminT("They get everything you can do here, including removing admins and clearing the activity log. You stay an admin, but only they can change that."),
@@ -158,6 +162,10 @@ function UserDetail({ id, viewerOwner, onChanged, close }) {
       {typeof d.bytes === 'number' && <div className="tile"><div className="l">{adminT("On disk")}</div><div className="v" style={{ fontSize: 'var(--fs-subhead)' }}>{fmtBytes(d.bytes)}</div></div>}
     </div>
     {d.roles && <TrainerRoles id={u.id} name={u.name} roles={d.roles} grants={d.grants} onChanged={onChanged} close={close} />}
+    {!u.admin && !u.disabled && u.id !== me?.id && <button className="btn" onClick={() => u.kid
+      ? confirmSheet({ title: adminT('Give {0} the full app?', u.name), message: adminT('The kids view goes away and they see everything an adult does.'), confirmText: adminT('Full app'), onConfirm: () => setKid(false) })
+      : confirmSheet({ title: adminT('Make {0} a kid account?', u.name), message: adminT('They get the kids view: today’s workout, big buttons, swap or skip an exercise, stars. A parent sets a PIN on their device the first time the grown-up view is opened. A parent manages their routines as their trainer (Trainers must be on).'), confirmText: adminT('Kids view'), onConfirm: () => setKid(true) })}>
+      {u.kid ? adminT('Full app') : adminT('Kids view')}</button>}
     {viewerOwner && !u.owner && !u.disabled && <>
       <button className="btn" style={{ margin: '12px 0 4px' }}
         onClick={() => u.admin
