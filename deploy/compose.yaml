@@ -23,7 +23,7 @@ services:
       - ./coach-auth:/coach-auth
 
   web:
-    image: ghcr.io/n0t4u2c/stufit-web:20340e7
+    image: ghcr.io/n0t4u2c/stufit-web:83b4efb
     restart: unless-stopped
     depends_on:
       - api
