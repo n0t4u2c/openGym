@@ -24,6 +24,10 @@ describe('sanitizeAccent', () => {
   })
   it('keeps an unknown preset word (a newer app’s) but not junk', () => {
     expect(sanitizeAccent({ accent: 'mint' }).accent).toBe('mint')
+  })
+  it('moves the old StuFit orange to the brand green', () => {
+    expect(sanitizeAccent({ accent: 'custom', accentCustom: '#ea580c' })).toEqual({ accent: 'brand' })
+    expect(sanitizeAccent({ accent: 'custom', accentCustom: '#ea580d' })).toEqual({ accent: 'custom', accentCustom: '#ea580d' })
     expect(sanitizeAccent({ accent: '"><script>' }).accent).toBe('lime')
     expect(sanitizeAccent({ accent: 42 }).accent).toBe('lime')
     expect(sanitizeAccent({ theme: 'dark' })).toEqual({ theme: 'dark' })

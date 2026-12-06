@@ -27,6 +27,9 @@ import { ACCENTS, ACCENT_INK } from './format.js'
 export const NEW_ACCENT = 'brand'
 export const DEFAULT_ACCENT = 'lime'
 export const CUSTOM = 'custom'
+// StuFit wore its own orange as a custom colour until 1.4.6. Every copy that still carries it is
+// moved to the brand green on load, so the family's profiles follow the logo without a tap.
+const STUFIT_ORANGE = '#ea580c'
 
 const HEX = /^#[0-9a-f]{6}$/i
 // What a stored `accent` may be at all: a short lowercase word. One this version does not know
@@ -49,6 +52,7 @@ export function sanitizeAccent(s) {
     if (hex) s.accentCustom = hex; else delete s.accentCustom
   }
   if ('accent' in s && !(typeof s.accent === 'string' && KEY.test(s.accent))) s.accent = DEFAULT_ACCENT
+  if (s.accent === CUSTOM && s.accentCustom === STUFIT_ORANGE) { s.accent = NEW_ACCENT; delete s.accentCustom }
   return s
 }
 
