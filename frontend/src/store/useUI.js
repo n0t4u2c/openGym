@@ -314,6 +314,7 @@ export const useUI = create((set, get) => ({
                        // paused: held at `left`; `endsAt` means nothing until resumeRest sets it again
   work: null,          // work countdown DURING a timed set (issue #16) — { left, total, endsAt, label, overtime?, paused?, auto? }
   countIn: null,       // the 3-2-1 before a hold that starts by itself — { owner, left, total, endsAt, paused?, waiting? }
+  kidsUnlocked: false, // StuFit Kids: a parent opened the full app with the PIN, for this sitting (views/kids)
   autoSay: '',         // what the count-in last said, for a screen reader (RestTimer.jsx, a polite live region)
   timerFlashId: 0,     // changing the id retriggers the theme-blink visual alert
   bindAuto(h) { return bindAuto(h) },   // the workout screen's hooks for holds that run themselves
@@ -331,6 +332,7 @@ export const useUI = create((set, get) => ({
   },
   closeSheet(id) { set(s => ({ sheets: s.sheets.filter(x => x.id !== id) })) },
   closeAll() { set({ sheets: [] }) },
+  setKidsUnlocked(v) { set({ kidsUnlocked: !!v }) },
 
   // A toast is 2.2 s of text. With an action (`{ action: 'Undo', onAction }`) it stays 5 s, shows
   // the action as a button at its end and holds still while a finger rests on it (pauseToast). A

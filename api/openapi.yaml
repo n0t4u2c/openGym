@@ -3763,6 +3763,37 @@ paths:
               schema: { $ref: '#/components/schemas/Error' }
               example: { error: "no such user" }
 
+  /api/admin/user/kid:
+    post:
+      tags: [admin]
+      operationId: adminUserKid
+      summary: 'Admin: mark an account as a child (StuFit Kids view), or unmark it'
+      description: >-
+        StuFit only. A kid account gets the simplified kids view in the app, with the
+        parent's PIN in front of the full app. Not on an admin, not on oneself.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, kid]
+              properties:
+                id: { type: string, description: The user id. }
+                kid: { type: boolean }
+      responses:
+        '200':
+          description: Changed.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean, const: true }
+                  id: { type: string }
+                  kid: { type: boolean }
+        '400': { description: An admin, or oneself. }
+        '404': { description: No such user. }
   /api/admin/user/role:
     post:
       tags: [admin]

@@ -16,12 +16,14 @@ services:
       - FIRST_USER_ADMIN=1
       - INVITE_ONLY=1
       - ALLOW_GUEST=0
+      # StuFit Kids: a parent manages a kid account as its trainer (docs/TRAINERS.md).
+      - TRAINERS=on
     volumes:
       - ./data:/data
       - ./coach-auth:/coach-auth
 
   web:
-    image: ghcr.io/n0t4u2c/stufit-web:711f213
+    image: ghcr.io/n0t4u2c/stufit-web:20340e7
     restart: unless-stopped
     depends_on:
       - api

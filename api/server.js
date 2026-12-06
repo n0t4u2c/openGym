@@ -1451,7 +1451,7 @@ function loginTarget(body) {
 }
 const acctKey = u => 'acct:' + u.id;
 const passkeyCount = u => db.creds.filter(c => c.userId === u.id).length;
-const publicUser = u => ({ id: u.id, name: u.name, admin: isAdmin(u), ...(isOwner(u) ? { owner: true } : {}), ...(oidcWayIn(u) ? { oidc: true } : {}) });
+const publicUser = u => ({ id: u.id, name: u.name, admin: isAdmin(u), ...(isOwner(u) ? { owner: true } : {}), ...(oidcWayIn(u) ? { oidc: true } : {}), ...(u.kid ? { kid: true } : {}) });
 // A linked provider identity is a way in while the provider is configured (and the same issuer).
 const oidcWayIn = u => !!(OIDC.enabled && u?.oidc && String(u.oidc.iss || '').replace(/\/+$/, '') === OIDC.issuer);
 // The ways in besides passkeys, for "never remove the last one".
@@ -3405,7 +3405,7 @@ const routes = {
       const live = livePresence(u.id);
       return {
         id: u.id, name: u.name, created: u.created || null,
-        disabled: !!u.disabled, admin: isAdmin(u), owner: isOwner(u), invitedBy: u.invitedBy || null,
+        disabled: !!u.disabled, admin: isAdmin(u), owner: isOwner(u), kid: !!u.kid, invitedBy: u.invitedBy || null,
         workouts: workouts.length,
         ...(view ? { lastWorkout: last ? last.d : null } : {}),
         lastSync: lastSyncOf(u, S),
@@ -3434,7 +3434,7 @@ const routes = {
     try { bytes = fs.statSync(stateFile(u.id)).size; } catch { /* no state yet */ }
     const base = {
       user: {
-        id: u.id, name: u.name, created: u.created || null, disabled: !!u.disabled, admin: isAdmin(u), owner: isOwner(u), invitedBy: u.invitedBy || null,
+        id: u.id, name: u.name, created: u.created || null, disabled: !!u.disabled, admin: isAdmin(u), owner: isOwner(u), kid: !!u.kid, invitedBy: u.invitedBy || null,
         // Only on an instance with password sign-in: whether they have one, and until when an
         // unused reset code is good.
         ...(PASSWORD_LOGIN ? { password: hasPassword(u), email: u.email || null, resetUntil: u.pwReset?.exp > Date.now() ? u.pwReset.exp : null } : {}),
@@ -3544,6 +3544,21 @@ const routes = {
     saveDb();
     audit(req, body.admin ? 'admin.role.grant' : 'admin.role.revoke', { user: owner, target: u });
     json(res, 200, { ok: true, id: u.id, admin: isAdmin(u) });
+  },
+
+  // StuFit Kids: a child's account. The app shows it the kids view (frontend views/kids) with the
+  // parent's PIN in front of everything else. An admin flips it; never on an admin or oneself.
+  'POST /api/admin/user/kid': async (req, res) => {
+    const admin = requireAdmin(req, res); if (!admin) return;
+    const body = await readBody(req);
+    const u = db.users.find(x => x.id === body.id);
+    if (!u) return json(res, 404, { error: 'no such user' });
+    if (typeof body.kid !== 'boolean') return json(res, 400, { error: 'kid must be true or false' });
+    if (body.kid && (isAdmin(u) || u.id === admin.id)) return json(res, 400, { error: 'an admin cannot be a kid account' });
+    if (body.kid) u.kid = true; else delete u.kid;
+    saveDb();
+    audit(req, body.kid ? 'admin.kid.set' : 'admin.kid.unset', { user: admin, target: u });
+    json(res, 200, { ok: true, id: u.id, kid: !!u.kid });
   },
 
   // Hand the owner role to another admin. The old owner stays an admin.

@@ -97,6 +97,9 @@ export const DEF = {
   // a server document, a backup) keeps the green it always had; a new profile starts on the
   // brand's green instead (freshState, lib/accent.js NEW_ACCENT).
   theme: 'dark', accent: 'lime', body: 'male', targetW: null,
+  // StuFit Kids (views/kids): the parent's PIN in front of the full app on a kid account. Set on
+  // the kid's device the first time a grown-up opens it; '' until then.
+  kidsPin: '',
   // The weekly-rate corridor on the body-weight card (#759, lib/bodyweight.js rateCorridor).
   rateGoal: null,
   bodyweight: [], routines: [], week: {}, dayPlan: {},
