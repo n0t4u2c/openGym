@@ -10,7 +10,8 @@
 .k-big{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;border:0;border-radius:28px;padding:26px 20px;font:inherit;font-size:1.6rem;font-weight:800;cursor:pointer;color:var(--on-acc);background:var(--acc);box-shadow:0 8px 0 var(--acc-2);transition:transform .08s}
 .k-big:active{transform:translateY(4px);box-shadow:0 4px 0 var(--acc-2)}
 .k-go-sub{font-size:1rem;font-weight:700;opacity:.8}
-.k-emoji{font-size:2.6rem;line-height:1}
+.k-emoji{font-size:2.6rem;line-height:1;display:flex}
+.k-emoji svg{width:1em;height:1em}
 .k-empty{font-size:1.2rem;color:var(--label-2);padding:40px 10px}
 .k-grownups{margin-top:auto;align-self:center;background:none;border:0;color:var(--label-2);font:inherit;font-size:1rem;padding:14px 20px;cursor:pointer;text-decoration:underline}
 .k-btn{border:0;border-radius:18px;padding:16px 22px;font:inherit;font-size:1.15rem;font-weight:700;cursor:pointer;background:var(--acc);color:var(--on-acc)}
