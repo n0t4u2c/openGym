@@ -16,6 +16,8 @@ import { kidAlternatives, kidStars, kidCurrentIndex, kidNextSet, kidSwapEntry, i
 import { beginWorkout, finishWorkoutNow } from '../../sheets.jsx'
 import Media from '../../components/Media.jsx'
 import BrandLogo from '../../components/BrandLogo.jsx'
+import Icon from '../../components/Icon.jsx'
+import { glyphOf } from '../../lib/glyphs.js'
 import './kids.css'
 
 const S = () => useStore.getState().S
@@ -71,7 +73,7 @@ function KidsHome() {
           <div className="k-sub">{today.length ? t('Today’s workout') : t('Pick a workout')}</div>
           {list.map(r => (
             <button key={r.id} className="k-big k-go" onClick={() => start(r)}>
-              <span className="k-emoji" aria-hidden="true">{r.emoji || '💪'}</span>
+              <span className="k-emoji" aria-hidden="true"><Icon name={glyphOf(r.emoji)} /></span>
               <span>{r.name}</span>
               <span className="k-go-sub">{t('Let’s go!')}</span>
             </button>
