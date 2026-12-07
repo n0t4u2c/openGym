@@ -19,8 +19,9 @@ import { shownNameOf } from './exercise-aliases.js'
 export { INSTR_LANGS, EXERCISE_NAME_LANGS }
 // Languages rendered right-to-left; i18n.js setLang applies the direction from this.
 export const RTL_LANGS: Set<string> = new Set(['ar', 'fa', 'he'])
+// StuFit: English reads the American way (Dec 7, 3:30 PM), upstream uses en-GB
 export const DATE_LOCALES: Record<string, string> = {
-  en: 'en-GB', de: 'de-DE', 'de-CH': 'de-CH', es: 'es-ES', fr: 'fr-FR', it: 'it-IT',
+  en: 'en-US', de: 'de-DE', 'de-CH': 'de-CH', es: 'es-ES', fr: 'fr-FR', it: 'it-IT',
   pt: 'pt-PT', 'pt-BR': 'pt-BR', ca: 'ca-ES',
   pl: 'pl-PL', tr: 'tr-TR', ru: 'ru-RU', uk: 'uk-UA', zh: 'zh-CN', 'zh-TW': 'zh-TW',
   ja: 'ja-JP', ko: 'ko-KR', hi: 'hi-IN', bn: 'bn-BD-u-nu-latn', th: 'th-TH', hu: 'hu-HU', sv: 'sv-SE',
@@ -79,7 +80,7 @@ let enOnly = false                // whether translated names are replaced entir
 let version = 0                 // bumped on every setLang; drives the React subscription selector
 
 export const getLang = (): string => lang
-export const dateLocale = (): string => DATE_LOCALES[lang] || 'en-GB'
+export const dateLocale = (): string => DATE_LOCALES[lang] || 'en-US'
 export const getVersion = (): number => version
 
 // Translate a source string; {0},{1}… are replaced with args (also on the English fallback).
