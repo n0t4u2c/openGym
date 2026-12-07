@@ -92,7 +92,9 @@ const gainedWorkoutMedia = (prev, next) => {
   return workoutMediaHashes(next).some(h => !had.has(h))
 }
 export const DEF = {
-  unit: 'kg', restSec: 90, restPauseSec: 15, sound: true, soundOnSilent: false, vibrateOnSilent: false, timerFlash: false, timedSetOvertime: false, keepAwake: true, lang: 'en',
+  // StuFit: pounds and Sunday weeks here too, so a profile that comes from the server without
+  // them (a kid account set up by a trainer) is not quietly metric. Upstream: 'kg' and 1.
+  unit: 'lb', restSec: 90, restPauseSec: 15, sound: true, soundOnSilent: false, vibrateOnSilent: false, timerFlash: false, timedSetOvertime: false, keepAwake: true, lang: 'en',
   // accent: the old iOS green on purpose. A loaded copy that never picked one (saved before accents,
   // a server document, a backup) keeps the green it always had; a new profile starts on the
   // brand's green instead (freshState, lib/accent.js NEW_ACCENT).
@@ -179,7 +181,7 @@ export const DEF = {
   // First day of the week as a getDay() index — 1 Monday, 0 Sunday. Monday is the default so
   // every profile written before this setting existed keeps the week it has been looking at.
   // See lib/format.js: nothing reads this field directly, everything goes through the helpers.
-  weekStart: 1,
+  weekStart: 0,
   // Decimals on displayed weights: 1 by default, 2 for anyone loading quarter plates or
   // microplates (issue #139). Display only — nothing is stored or rounded differently.
   wdec: 1,
@@ -1282,7 +1284,7 @@ export const useStore = create((set, get) => {
     const server = serverBase()
     const key = stashKey(server, user.id)
     const prev = all[key]?.state
-    const state = prev ? clone(prev) : Object.assign(clone(DEF), { _ts: 0, unit: get().S.unit || 'kg' })
+    const state = prev ? clone(prev) : Object.assign(clone(DEF), { _ts: 0, unit: get().S.unit || 'lb' })
     state.active = clone(carryActive(get().S, state))
     all[key] = { server: server || null, uid: user.id, name: user.name || '', at: Date.now(), state }
     return writeStashes(all)
