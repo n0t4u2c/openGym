@@ -15,6 +15,7 @@ import { allExercises } from '../../lib/exercises.js'
 import { kidAlternatives, kidStars, kidCurrentIndex, kidNextSet, kidSwapEntry, isPin } from '../../lib/kids.js'
 import { beginWorkout, finishWorkoutNow } from '../../sheets.jsx'
 import Media from '../../components/Media.jsx'
+import BrandLogo from '../../components/BrandLogo.jsx'
 import './kids.css'
 
 const S = () => useStore.getState().S
@@ -56,6 +57,7 @@ function KidsHome() {
   return (
     <div className="k-page">
       <div className="k-head">
+        <BrandLogo kids size={30} className="k-brand" />
         <h1 className="k-title">{t('Hi {0}', user?.name || '')}!</h1>
         <div className="k-stats">
           <span className="k-stat"><span className="k-star" aria-hidden="true">★</span> {t('Stars: {0}', stars)}</span>
@@ -250,6 +252,7 @@ function KidsDone() {
   return (
     <div className="k-page k-done">
       <div className="k-star-big" aria-hidden="true">★</div>
+      <BrandLogo kids size={24} className="k-brand" />
       <h1 className="k-title">{t('Finished!')}</h1>
       <div className="k-sub">{t('You earned a star!')}</div>
       <div className="k-stats"><span className="k-stat">{t('Stars: {0}', kidStars(st))}</span></div>
