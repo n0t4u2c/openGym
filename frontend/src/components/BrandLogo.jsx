@@ -16,15 +16,16 @@ export function BrandMark({ height = 24, color = '#a3e635', className, style }) 
 
 /**
  * The lockup at `size` px type: mark 1.07× the type high, a gap of 0.2×, the mark's middle at
- * 0.36× above the baseline (opengym-logo-dark.svg). "open" follows the theme (index.css .brand-lockup).
+ * 0.36× above the baseline (opengym-logo-dark.svg). "Stu" follows the theme (index.css .brand-lockup).
+ * `kids` adds " Kids" in the same colour as "Stu": the StuFit Kids wordmark (views/kids).
  */
-export default function BrandLogo({ size = 34, as: Tag = 'span', className = '', style }) {
+export default function BrandLogo({ size = 34, as: Tag = 'span', className = '', style, kids = false }) {
   return (
     <Tag className={('brand-lockup ' + className).trim()} dir="ltr" style={{ fontSize: size, ...style }}>
       <svg className="brand-lockup-mark" viewBox="80 169 352 174" aria-hidden="true" focusable="false">
         {RECTS.map(([x, y, w, h]) => <rect key={x + '-' + y} x={x} y={y} width={w} height={h} />)}
       </svg>
-      <span className="brand-lockup-open">Stu</span><span className="brand-lockup-gym">Fit</span>
+      <span className="brand-lockup-open">Stu</span><span className="brand-lockup-gym">Fit</span>{kids && <span className="brand-lockup-open brand-lockup-kids">Kids</span>}
     </Tag>
   )
 }
