@@ -92,8 +92,11 @@ jobs:
             echo "Version $PKG does not fit the version code scheme (minor and patch below 100)." >&2
             exit 1
           fi
-          # 1.4.4 becomes 10404. It rises with every version, whatever number upstream uses.
-          CODE=$((MA * 10000 + MI * 100 + PA))
+          # 1.4.10 becomes 30410. It rises with every version, whatever number upstream uses. The 20000 on
+          # top is for the watch: since upstream 1.4.7 its code is the phone's minus 10000 and the phone must be
+          # 20000 or more (wear/build.gradle). Before that it was plus 10000, so 1.4.9 shipped a watch at 20409,
+          # and 30410 minus 10000 stays above it.
+          CODE=$((MA * 10000 + MI * 100 + PA + 20000))
           echo "version=$PKG" >> "$GITHUB_OUTPUT"
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
 
@@ -110,7 +113,7 @@ jobs:
           grep -q "^[[:space:]]*applicationId \"$STUFIT_APPLICATION_ID\"" "$F"
           grep -q "^[[:space:]]*versionCode $VERSION_CODE\$" "$F"
           # The watch app must share the phone app's package id and key, or the two never link.
-          # Its version code follows the phone's (+10000, wear/build.gradle), so nothing else to set.
+          # Its version code follows the phone's (minus 10000, wear/build.gradle), so nothing else to set.
           W=frontend/android/wear/build.gradle
           sed -i "s/^\([[:space:]]*applicationId \)\"ch[.]duartesantos[.]opengym\"/\1\"$STUFIT_APPLICATION_ID\"/" "$W"
           grep -q "^[[:space:]]*applicationId \"$STUFIT_APPLICATION_ID\"" "$W"
