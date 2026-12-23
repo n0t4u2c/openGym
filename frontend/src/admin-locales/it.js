@@ -305,4 +305,13 @@ export default {
   'They cannot share or edit anything, and what they shared steps out of sight until you let them again.': 'Non può condividere o modificare nulla, e ciò che ha condiviso sparisce dalla vista finché non lo consenti di nuovo.',
   '{0} item(s) changed': 'Elementi modificati: {0}',
   'A short reason, for the activity log': 'Un breve motivo, per il registro attività', 'reason': 'motivo', 'Cancel': 'Annulla',
+  // StuFit Kids (views/Admin.jsx)
+  'Full app': 'App completa',
+  'Kids view': 'Vista bambini',
+  'Give {0} the full app?': 'Dare a {0} l’app completa?',
+  'Make {0} a kid account?': 'Rendere {0} un account bambino?',
+  'The kids view goes away and they see everything an adult does.': 'La vista bambini sparisce e vede tutto ciò che vede un adulto.',
+  'They get the kids view: today’s workout, big buttons, swap or skip an exercise, stars. A parent sets a PIN on their device the first time the grown-up view is opened. A parent manages their routines as their trainer (Trainers must be on).': 'Riceve la vista bambini: l’allenamento di oggi, pulsanti grandi, cambiare o saltare un esercizio, stelle. Un genitore imposta un PIN sul dispositivo la prima volta che apre la vista adulti. Un genitore gestisce le sue routine come suo trainer (i Trainer devono essere attivi).',
+  '{0} has the full app again': '{0} ha di nuovo l’app completa',
+  '{0} has the kids view now': '{0} ora ha la vista bambini',
 }

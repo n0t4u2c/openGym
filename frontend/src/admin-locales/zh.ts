@@ -304,4 +304,13 @@ export default {
   'They cannot share or edit anything, and what they shared steps out of sight until you let them again.': '对方无法分享或编辑任何内容，其分享的内容会暂时隐藏，直到你再次允许。',
   '{0} item(s) changed': '{0} 项已更改',
   'A short reason, for the activity log': '简短说明，用于活动日志', 'reason': '原因', 'Cancel': '取消',
+  // StuFit Kids (views/Admin.jsx)
+  'Full app': '完整应用',
+  'Kids view': '儿童视图',
+  'Give {0} the full app?': '让 {0} 使用完整应用？',
+  'Make {0} a kid account?': '将 {0} 设为儿童账户？',
+  'The kids view goes away and they see everything an adult does.': '儿童视图将关闭，对方会看到成人能看到的一切。',
+  'They get the kids view: today’s workout, big buttons, swap or skip an exercise, stars. A parent sets a PIN on their device the first time the grown-up view is opened. A parent manages their routines as their trainer (Trainers must be on).': '对方将使用儿童视图：今天的训练、大按钮、更换或跳过动作、星星。家长首次打开成人视图时在设备上设置 PIN。家长以教练身份管理其训练计划（需开启教练功能）。',
+  '{0} has the full app again': '{0} 已恢复完整应用',
+  '{0} has the kids view now': '{0} 现在使用儿童视图',
 }
